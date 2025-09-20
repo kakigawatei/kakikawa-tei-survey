@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>油そば専門店柿川亭 - お客様アンケート</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍜 油そば専門店柿川亭</h1>
+            <p class="subtitle">お客様の声をお聞かせください</p>
+        </header>
+
+        <form id="surveyForm" class="survey-form">
+            <div class="form-group">
+                <label for="age">年代:</label>
+                <select id="age" name="age" required>
+                    <option value="">選択してください</option>
+                    <option value="10代">10代</option>
+                    <option value="20代">20代</option>
+                    <option value="30代">30代</option>
+                    <option value="40代">40代</option>
+                    <option value="50代">50代</option>
+                    <option value="60代以上">60代以上</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">性別:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="男性" required> 男性</label>
+                    <label><input type="radio" name="gender" value="女性"> 女性</label>
+                    <label><input type="radio" name="gender" value="その他"> その他</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="taste">味について:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="taste" value="とても美味しかった" required> とても美味しかった</label>
+                    <label><input type="radio" name="taste" value="美味しかった"> 美味しかった</label>
+                    <label><input type="radio" name="taste" value="普通"> 普通</label>
+                    <label><input type="radio" name="taste" value="いまいち"> いまいち</label>
+                    <label><input type="radio" name="taste" value="美味しくなかった"> 美味しくなかった</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="speed">提供速度について:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="speed" value="とても早かった" required> とても早かった</label>
+                    <label><input type="radio" name="speed" value="早かった"> 早かった</label>
+                    <label><input type="radio" name="speed" value="普通"> 普通</label>
+                    <label><input type="radio" name="speed" value="遅かった"> 遅かった</label>
+                    <label><input type="radio" name="speed" value="とても遅かった"> とても遅かった</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="atmosphere">店内の雰囲気について:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="atmosphere" value="とても良かった" required> とても良かった</label>
+                    <label><input type="radio" name="atmosphere" value="良かった"> 良かった</label>
+                    <label><input type="radio" name="atmosphere" value="普通"> 普通</label>
+                    <label><input type="radio" name="atmosphere" value="良くなかった"> 良くなかった</label>
+                    <label><input type="radio" name="atmosphere" value="とても良くなかった"> とても良くなかった</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="service">接客について:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="service" value="とても良かった" required> とても良かった</label>
+                    <label><input type="radio" name="service" value="良かった"> 良かった</label>
+                    <label><input type="radio" name="service" value="普通"> 普通</label>
+                    <label><input type="radio" name="service" value="良くなかった"> 良くなかった</label>
+                    <label><input type="radio" name="service" value="とても良くなかった"> とても良くなかった</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">アンケートを送信</button>
+        </form>
+
+        <div id="result" class="result-section" style="display: none;">
+            <h2>口コミ投稿用の文章を作成しました</h2>
+            <p class="instruction">よろしければこれをコピーしてGoogleに投稿していただけませんか？</p>
+            <div id="reviewText" class="review-text"></div>
+            <div class="action-buttons">
+                <button id="copyBtn" class="copy-btn">テキストをコピー</button>
+                <button id="googleBtn" class="google-btn">柿川亭長岡店の口コミページを開く</button>
+            </div>
+            <button id="continueBtn" class="continue-btn" style="display: none;">次に進む</button>
+        </div>
+
+        <div id="roulette" class="roulette-section" style="display: none;">
+            <h2>🎁 お礼のプレゼント</h2>
+            <p class="roulette-instruction">ルーレットを回してプレゼントをゲットしよう！</p>
+            <div class="roulette-container">
+                <div class="roulette-pointer">▼</div>
+                <div id="rouletteWheel" class="roulette-wheel">
+                    <svg width="320" height="320" viewBox="0 0 320 320">
+                        <!-- 完全な円形ベース -->
+                        <circle cx="160" cy="160" r="150" fill="#95a5a6" stroke="#fff" stroke-width="3"/>
+
+                        <!-- 油そば無料券 (赤色、20%) - 72度分（正確な円弧） -->
+                        <path d="M 160 160 L 160 10 A 150 150 0 0 1 286.77 92.60 Z" fill="#ff4757" stroke="#fff" stroke-width="3"/>
+
+                        <!-- 分割線（中心から正確に72度の位置） -->
+                        <line x1="160" y1="160" x2="160" y2="10" stroke="#fff" stroke-width="3"/>
+                        <line x1="160" y1="160" x2="286.77" y2="92.60" stroke="#fff" stroke-width="3"/>
+
+                        <!-- 油そば無料券のテキスト -->
+                        <text x="210" y="70" fill="white" font-size="16" font-weight="bold" text-anchor="middle">
+                            <tspan x="210" dy="0">🎉</tspan>
+                            <tspan x="210" dy="20" font-size="14">当たり</tspan>
+                            <tspan x="210" dy="16" font-size="9">油そば無料券(20%)</tspan>
+                        </text>
+
+                        <!-- トッピング無料券のテキスト（1箇所のみ） -->
+                        <text x="160" y="280" fill="white" font-size="16" font-weight="bold" text-anchor="middle">
+                            <tspan x="160" dy="0">トッピング無料券</tspan>
+                            <tspan x="160" dy="18" font-size="14">(80%)</tspan>
+                        </text>
+
+                        <!-- 中央の円 -->
+                        <circle cx="160" cy="160" r="30" fill="#d2691e" stroke="#fff" stroke-width="4"/>
+                        <text x="160" y="165" fill="white" font-size="14" font-weight="bold" text-anchor="middle">START</text>
+                    </svg>
+                </div>
+            </div>
+            <button id="spinBtn" class="spin-btn">ルーレットを回す</button>
+            <div id="prizeResult" class="prize-result" style="display: none;">
+                <h3 id="prizeText"></h3>
+                <p id="prizeDetails"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
